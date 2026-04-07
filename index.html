@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Thinking Portfolio</title>
+  <meta name="description" content="Design Thinking Portfolio: Addressing Technology Shortages in Classrooms" />
+  <style>
+    :root{
+      --bg:#020617;
+      --panel:rgba(255,255,255,0.06);
+      --panel-2:rgba(15,23,42,0.78);
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --cyan:#67e8f9;
+      --pink:#f0abfc;
+      --emerald:#6ee7b7;
+      --border:rgba(255,255,255,0.10);
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .bg-orb{
+      position:fixed;
+      border-radius:999px;
+      filter:blur(70px);
+      z-index:0;
+      opacity:.65;
+      pointer-events:none;
+      animation:float 16s ease-in-out infinite;
+    }
+    .orb-1{width:360px;height:360px;background:rgba(34,211,238,.24);left:-80px;top:-80px}
+    .orb-2{width:460px;height:460px;background:rgba(217,70,239,.18);right:-120px;top:18%}
+    .orb-3{width:300px;height:300px;background:rgba(16,185,129,.15);left:25%;bottom:-80px}
+    .orb-2{animation-duration:18s}
+    .orb-3{animation-duration:14s}
+    @keyframes float{
+      0%,100%{transform:translate(0,0)}
+      50%{transform:translate(24px,28px)}
+    }
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width:1200px;
+      margin:0 auto;
+      padding:40px 24px 80px;
+    }
+    .hero{
+      background:rgba(255,255,255,0.05);
+      border:1px solid var(--border);
+      backdrop-filter:blur(18px);
+      border-radius:32px;
+      padding:40px;
+      box-shadow:var(--shadow);
+      animation:fadeUp .8s ease both;
+    }
+    .badge{
+      display:inline-block;
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(103,232,249,.28);
+      background:rgba(34,211,238,.10);
+      color:#cffafe;
+      letter-spacing:.20em;
+      text-transform:uppercase;
+      font-size:12px;
+      font-weight:700;
+    }
+    h1{
+      margin:18px 0 10px;
+      font-size:clamp(2.4rem,5vw,4.6rem);
+      line-height:1.02;
+      letter-spacing:-.03em;
+    }
+    .subtitle{
+      max-width:860px;
+      font-size:clamp(1.1rem,2vw,1.55rem);
+      color:var(--muted);
+      margin:0;
+    }
+    .pill-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:28px;
+    }
+    .pill{
+      background:var(--panel-2);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:20px;
+      box-shadow:0 14px 40px rgba(0,0,0,.22);
+      transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+    .pill:hover{
+      transform:translateY(-6px) scale(1.02);
+      border-color:rgba(255,255,255,.16);
+      box-shadow:0 18px 44px rgba(0,0,0,.30);
+    }
+    .pill small{
+      display:block;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .pill:nth-child(1) small{color:var(--cyan)}
+    .pill:nth-child(2) small{color:var(--pink)}
+    .pill:nth-child(3) small{color:var(--emerald)}
+    .section-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+      margin-top:34px;
+    }
+    .card{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+      transition:transform .32s ease, box-shadow .32s ease, border-color .32s ease;
+      animation:fadeUp .75s ease both;
+    }
+    .card:hover{
+      transform:translateY(-10px) scale(1.012);
+      border-color:rgba(255,255,255,.18);
+      box-shadow:0 26px 68px rgba(0,0,0,.38);
+    }
+    .media{
+      position:relative;
+      height:230px;
+      overflow:hidden;
+    }
+    .media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1);
+      transition:transform .65s ease;
+    }
+    .card:hover .media img{transform:scale(1.08)}
+    .media::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top, rgba(2,6,23,.92), rgba(2,6,23,.22), transparent);
+    }
+    .content{padding:24px}
+    .title-row{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .num{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      color:#020617;
+      background:linear-gradient(135deg, var(--cyan), var(--pink));
+      box-shadow:0 0 24px rgba(103,232,249,.16);
+      transition:transform .25s ease;
+      flex:0 0 auto;
+    }
+    .card:hover .num{transform:rotate(6deg) scale(1.08)}
+    h2{
+      margin:0;
+      font-size:1.45rem;
+      line-height:1.2;
+      letter-spacing:-.02em;
+    }
+    p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.8;
+      font-size:1rem;
+    }
+    ul{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+    li{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      color:var(--muted);
+      line-height:1.7;
+      transition:transform .2s ease, color .2s ease;
+    }
+    li:hover{transform:translateX(4px); color:#e2e8f0}
+    li::before{
+      content:"";
+      width:10px;height:10px;
+      margin-top:10px;
+      border-radius:999px;
+      flex:0 0 auto;
+      background:var(--cyan);
+      box-shadow:0 0 14px rgba(103,232,249,.8);
+    }
+    footer{
+      margin-top:36px;
+      padding:24px;
+      color:#94a3b8;
+      text-align:center;
+      font-size:.95rem;
+    }
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(24px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @media (max-width: 1100px){
+      .section-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 760px){
+      .wrap{padding:24px 16px 64px}
+      .hero{padding:24px}
+      .pill-grid,.section-grid{grid-template-columns:1fr}
+      .media{height:210px}
+      h2{font-size:1.3rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Live Portfolio Website</span>
+      <h1>Design Thinking Portfolio</h1>
+      <p class="subtitle">Addressing Technology Shortages in Classrooms</p>
+
+      <div class="pill-grid">
+        <div class="pill">
+          <small>Focus</small>
+          <strong>Inclusive classroom innovation</strong>
+        </div>
+        <div class="pill">
+          <small>Approach</small>
+          <strong>Design Thinking process</strong>
+        </div>
+        <div class="pill">
+          <small>Solution</small>
+          <strong>Portable Teaching Aid Box</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-grid">
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80" alt="Classroom learning" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">1</div><h2>About</h2></div>
+          <p>Our group assignment focuses on addressing technology shortages in classrooms, a major challenge affecting teaching and learning in many schools. We explore the causes of limited access to digital tools, such as lack of funding, poor infrastructure, and unequal resource distribution. The assignment also highlights how these shortages impact both teachers and learners, especially in delivering quality education. In response, we propose practical and affordable solutions, including the use of low-cost devices, improved resource management, and community or government support. Overall, the assignment aims to show how overcoming technology shortages can enhance teaching, promote digital inclusion, and improve learners’ academic outcomes.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1581091215367-59ab6b2f5f8a?auto=format&fit=crop&w=1200&q=80" alt="Student using technology" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">2</div><h2>Introduction</h2></div>
+          <ul>
+            <li>Design Thinking is a user-centered approach to solving real-world problems.</li>
+            <li>This project investigates the lack of technology in classrooms.</li>
+            <li>The goal was to design a practical solution to support teachers and students.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Team collaboration" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">3</div><h2>Design Thinking Process</h2></div>
+          <ul>
+            <li>Empathize – Understand the users and their challenges.</li>
+            <li>Define – Identify the core problem.</li>
+            <li>Ideate – Generate creative solutions.</li>
+            <li>Prototype – Develop a model of the solution.</li>
+            <li>Test – Evaluate the solution with users.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" alt="Research and empathy" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">4</div><h2>Empathy Research</h2></div>
+          <ul>
+            <li>Classroom observations during teaching practice.</li>
+            <li>Informal discussions with teachers and students.</li>
+            <li>Goal: understand how the absence of technology affects learning.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1584697964154-4b6c4d7c69b5?auto=format&fit=crop&w=1200&q=80" alt="Digital learning resources" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">5</div><h2>Research Findings</h2></div>
+          <ul>
+            <li>Many classrooms lack projectors, computers, internet access, and smart boards.</li>
+            <li>Teachers mainly rely on chalkboards and textbooks.</li>
+            <li>Limited access to visual and digital learning materials.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Student engagement" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">6</div><h2>Impact on Students/Learners</h2></div>
+          <ul>
+            <li>Lessons become less engaging.</li>
+            <li>Students struggle to visualize certain concepts.</li>
+            <li>Limited opportunities to develop digital literacy skills.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" alt="Classroom challenge" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">7</div><h2>Problem Statement</h2></div>
+          <ul>
+            <li>Many classrooms lack technological resources needed for interactive teaching.</li>
+            <li>Teachers struggle to deliver engaging lessons.</li>
+            <li>Students have limited access to modern learning tools.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Ideation brainstorming" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">8</div><h2>Ideation</h2></div>
+          <ul>
+            <li>Brainstorming different possible solutions.</li>
+            <li>Focus on solutions that are affordable and easy to use.</li>
+            <li>Selected idea: Portable Teaching Aid Box.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1581090700227-1e8a2fbb8a04?auto=format&fit=crop&w=1200&q=80" alt="Portable teaching aid box" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">9</div><h2>Proposed Solution: Portable Teaching Aid Box</h2></div>
+          <ul>
+            <li>A box containing reusable teaching materials.</li>
+            <li>Helps teachers create visual and interactive lessons.</li>
+            <li>Portable and easy to move between classrooms.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80" alt="Prototype components" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">10</div><h2>Prototype Components</h2></div>
+          <ul>
+            <li>Flashcards with pictures and key terms.</li>
+            <li>Educational posters.</li>
+            <li>Question cards for discussions.</li>
+            <li>Mini whiteboards and markers.</li>
+            <li>Activity cards for group work.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80" alt="Benefits of prototype" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">11</div><h2>Benefits of Prototype</h2></div>
+          <ul>
+            <li>Encourages interactive teaching.</li>
+            <li>Improves student engagement.</li>
+            <li>Reusable materials reduce printing costs.</li>
+            <li>Easy to organize and transport.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1200&q=80" alt="Testing the prototype" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">12</div><h2>Testing the Prototype</h2></div>
+          <ul>
+            <li>Tested during classroom activities.</li>
+            <li>Teachers used materials during lessons.</li>
+            <li>Students participated in interactive activities.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80" alt="Feedback from users" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">13</div><h2>Feedback from Users</h2></div>
+          <ul>
+            <li>Teachers found the materials helpful and practical.</li>
+            <li>Students enjoyed flashcards and activity cards.</li>
+            <li>Suggested adding more subject-specific materials.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Reflection" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">14</div><h2>Reflection</h2></div>
+          <ul>
+            <li>The project strengthened teamwork and problem-solving skills.</li>
+            <li>Showed that innovation does not always require expensive technology.</li>
+            <li>Teachers can create engaging lessons with simple resources.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" alt="Conclusion" /></div>
+        <div class="content">
+          <div class="title-row"><div class="num">15</div><h2>Conclusion</h2></div>
+          <ul>
+            <li>The Portable Teaching Aid Box supports interactive learning.</li>
+            <li>It helps teachers teach effectively in low-technology classrooms.</li>
+            <li>Creative solutions can improve education even with limited resources.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Prepared as a deployment-ready portfolio website package.
+    </footer>
+  </main>
+</body>
+</html>
